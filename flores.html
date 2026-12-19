@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz cumpleaños mi Zabdy</title>
+<meta name="claude:search" content="Una tarjeta de cumpleaños animada en tonos rosas. Un pastel de dos pisos con velas de número 23; al soplar las velas, el pastel se convierte en un ramo de 23 flores con rosas, tulipanes y margaritas. Parecida a una e-card o tarjeta digital de felicitación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Playfair+Display:ital,wght@1,700;1,900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffd2df,#2a0a18);
+  --bg2:light-dark(#ffbdd0,#3a0f22);
+  --halo:light-dark(#fff3f7,#5a1a38);
+  --ink:light-dark(#4b0b27,#ffe3ec);
+  --soft:light-dark(#8e2f57,#f6aec6);
+  --acc:light-dark(#d81b60,#ff7aa5);
+  --on:light-dark(#fff,#2a0a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,var(--bg) 0 70%,var(--bg2) 100%);color:var(--ink);font:17px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(8px,3vw,48px);padding:clamp(20px,4vw,56px) max(5vw,16px)}
+.txt{position:relative;z-index:2}
+.pre{font:400 clamp(34px,5vw,58px)/1 "Great Vibes",cursive;color:var(--soft);margin:0}
+h1{font:400 clamp(64px,10vw,124px)/.95 "Dancing Script",cursive;margin:.05em 0 .1em;color:var(--ink)}
+.age{font:900 italic clamp(30px,4.2vw,48px)/1.05 "Playfair Display",Georgia,serif;margin:0 0 18px;color:var(--acc)}
+#msg{max-width:30ch;margin:0 0 24px;color:var(--soft);font-weight:600;min-height:3.1em}
+button{font:700 17px Quicksand,system-ui,sans-serif;min-height:52px;padding:0 30px;border:0;border-radius:999px;background:var(--acc);color:var(--on);cursor:pointer;box-shadow:0 8px 22px -10px var(--acc);transition:transform .2s}
+button:hover{transform:translateY(-2px)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.stage{position:relative;width:100%;max-width:560px;margin:auto;aspect-ratio:400/470;background:radial-gradient(circle at 50% 48%,var(--halo) 0,transparent 62%);transform:perspective(1000px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .4s ease-out}
+.stage svg{width:100%;height:100%;display:block;overflow:visible;cursor:pointer}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:visible}
+#fx i,.rain i{position:absolute;width:14px;height:10px;border-radius:100% 0 100% 0}
+.rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.rain i{top:-20px;left:var(--x);opacity:.75;animation:fall var(--t) linear var(--d) infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(600deg)}}
+
+/* pastel */
+.cake{transform-box:view-box;transform-origin:200px 440px;transition:transform .7s cubic-bezier(.3,1.4,.5,1) .35s,opacity .4s .35s}
+.bloom .cake{transform:scale(.4) translateY(40px);opacity:0;transition:transform .7s cubic-bezier(.6,0,.8,.4),opacity .5s .15s}
+.flame,.glow{transform-box:fill-box;transform-origin:50% 100%;transition:opacity .25s,transform .25s}
+.flame{animation:flick .5s ease-in-out infinite alternate}
+.flame.b{animation-delay:-.25s}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.1) rotate(3deg)}}
+.glow{transform-origin:50% 50%}
+.blow .flame,.blow .glow{opacity:0;transform:scale(.2);animation:none}
+.smoke{opacity:0;transform-box:fill-box;transform-origin:center}
+.blow .smoke{animation:smk 1.5s ease-out var(--d) forwards}
+@keyframes smk{from{opacity:.6;transform:translate(0,0) scale(.5)}to{opacity:0;transform:translate(var(--sx),-70px) scale(2.4)}}
+
+/* ramo */
+.bq{opacity:0;transition:opacity .3s}
+.bloom .bq{opacity:1;transition-delay:.2s}
+.paper{transform-box:view-box;transform:translateY(80px);opacity:0;transition:transform .3s,opacity .3s}
+.bloom .paper{transform:none;opacity:1;transition:transform .9s cubic-bezier(.2,.9,.3,1.15) .3s,opacity .5s .3s}
+.f{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0) rotate(-70deg);transition:transform .3s}
+.leaf .f{transform-origin:0 50%;transform:scale(0)}
+.bloom .f{transform:none;transition:transform .9s cubic-bezier(.3,1.55,.5,1) var(--d)}
+.bow{transform-box:fill-box;transform-origin:50% 40%;transform:scale(0);transition:transform .3s}
+.bloom .bow{transform:none;transition:transform .8s cubic-bezier(.3,1.7,.5,1) 2.3s}
+
+@media(max-width:820px){
+  main{grid-template-columns:1fr;text-align:center;gap:0;padding-top:24px}
+  #msg{margin-inline:auto}
+  .stage{max-width:min(440px,88vw);order:2}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .rain{display:none}.stage{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="rain" id="rain" aria-hidden="true"></div>
+<main>
+  <section class="txt">
+    <p class="pre">Feliz cumpleaños</p>
+    <h1>mi Zabdy</h1>
+    <p class="age">¡Felices 23!</p>
+    <p id="msg" aria-live="polite">Cierra los ojos, pide un deseo y sopla las velas.</p>
+    <button id="go" type="button">Soplar las velas</button>
+  </section>
+
+  <div class="stage" id="stage">
+    <svg id="svg" viewBox="0 0 400 470" role="img" aria-label="Pastel de cumpleaños rosa con velas 2 y 3 que se convierte en un ramo de flores">
+      <defs>
+        <linearGradient id="gBot" x1="0" x2="1"><stop offset="0" stop-color="#ffc6d6"/><stop offset=".42" stop-color="#ff95b5"/><stop offset="1" stop-color="#d9477a"/></linearGradient>
+        <linearGradient id="gMid" x1="0" x2="1"><stop offset="0" stop-color="#ffe6ee"/><stop offset=".42" stop-color="#ffb6cb"/><stop offset="1" stop-color="#e8769c"/></linearGradient>
+        <linearGradient id="gPlate" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1d3de"/></linearGradient>
+        <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset="1" stop-color="#f1a73e"/></linearGradient>
+        <radialGradient id="gFlame" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffe17a"/><stop offset="1" stop-color="#ff8a2a"/></radialGradient>
+        <radialGradient id="gGlow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gPB" x1="0" x2="1"><stop offset="0" stop-color="#f08aab"/><stop offset="1" stop-color="#bf3b6a"/></linearGradient>
+        <linearGradient id="gPF" x1="0" x2="1"><stop offset="0" stop-color="#fff0f5"/><stop offset=".55" stop-color="#ffc9d9"/><stop offset="1" stop-color="#f093b2"/></linearGradient>
+        <linearGradient id="gBow" x1="0" x2="1"><stop offset="0" stop-color="#ff5c8d"/><stop offset="1" stop-color="#b8134a"/></linearGradient>
+
+        <path id="op" d="M0 -2 C-34 -8 -40 -46 0 -47 C40 -46 34 -8 0 -2Z"/>
+        <path id="ip" d="M0 0 C-22 -4 -26 -30 0 -31 C26 -30 22 -4 0 0Z"/>
+        <symbol id="rose" viewBox="-50 -50 100 100" overflow="visible">
+          <circle r="44" style="fill:var(--b)"/>
+          <g style="fill:var(--a);stroke:var(--b)" stroke-width="2">
+            <use href="#op"/><use href="#op" transform="rotate(72)"/><use href="#op" transform="rotate(144)"/><use href="#op" transform="rotate(216)"/><use href="#op" transform="rotate(288)"/>
+          </g>
+          <circle r="27" style="fill:var(--b)"/>
+          <g style="fill:var(--a);stroke:var(--b)" stroke-width="2">
+            <use href="#ip" transform="rotate(36)"/><use href="#ip" transform="rotate(126)"/><use href="#ip" transform="rotate(216)"/><use href="#ip" transform="rotate(306)"/>
+          </g>
+          <circle r="13" style="fill:var(--a);stroke:var(--b)" stroke-width="2"/>
+          <path d="M2 -3 a3 3 0 1 0 0 6 a7 7 0 0 0 0 -14 a11 11 0 1 0 0 22" fill="none" style="stroke:var(--b)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M-32 -22 Q-22 -38 -4 -40" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="tulip" viewBox="-30 -42 60 76" overflow="visible">
+          <path d="M0 8 L0 34" stroke="#6f9f7b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M-18 2 C-23 -24 -10 -38 0 -36 C10 -38 23 -24 18 2 Z" style="fill:var(--b)"/>
+          <path d="M-20 -4 C-25 -28 -12 -38 -3 -31 C3 -18 3 6 0 12 C-11 12 -18 6 -20 -4Z" style="fill:var(--a)"/>
+          <path d="M20 -4 C25 -28 12 -38 3 -31 C-3 -18 -3 6 0 12 C11 12 18 6 20 -4Z" style="fill:var(--a)" opacity=".88"/>
+          <path d="M-14 -20 Q-13 -30 -6 -32" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/>
+        </symbol>
+        <ellipse id="dp" cx="0" cy="-10" rx="4.2" ry="10"/>
+        <symbol id="daisy" viewBox="-21 -21 42 42" overflow="visible">
+          <g fill="#fff" stroke="#f3bfd0" stroke-width=".8">
+            <use href="#dp"/><use href="#dp" transform="rotate(30)"/><use href="#dp" transform="rotate(60)"/><use href="#dp" transform="rotate(90)"/><use href="#dp" transform="rotate(120)"/><use href="#dp" transform="rotate(150)"/><use href="#dp" transform="rotate(180)"/><use href="#dp" transform="rotate(210)"/><use href="#dp" transform="rotate(240)"/><use href="#dp" transform="rotate(270)"/><use href="#dp" transform="rotate(300)"/><use href="#dp" transform="rotate(330)"/>
+          </g>
+          <circle r="6.5" fill="#f7b733" stroke="#d98a14" stroke-width="1"/>
+          <circle cx="-2" cy="-2" r="2" fill="#ffe39a"/>
+        </symbol>
+        <symbol id="leaf" viewBox="0 -12 60 24" overflow="visible">
+          <path d="M0 0 C15 -13 40 -13 60 0 C40 13 15 13 0 0Z" fill="#7fae8a"/>
+          <path d="M0 0 C15 -13 40 -13 60 0 C40 1 15 1 0 0Z" fill="#94c19e"/>
+          <path d="M3 0 L56 0" stroke="#5a8b68" stroke-width="1.2"/>
+        </symbol>
+        <path id="heart" d="M0 3 C-6 -2 -4 -7 0 -4 C4 -7 6 -2 0 3Z"/>
+      </defs>
+
+      <ellipse cx="200" cy="450" rx="130" ry="11" style="fill:var(--ink)" opacity=".13"/>
+
+      <!-- PASTEL -->
+      <g class="cake" id="cake">
+        <path d="M184 410 L176 442 L224 442 L216 410Z" fill="#f0cfdb"/>
+        <ellipse cx="200" cy="443" rx="54" ry="8" fill="#f7e1e9"/>
+        <ellipse cx="200" cy="403" rx="152" ry="27" fill="#e4b3c4"/>
+        <ellipse cx="200" cy="397" rx="152" ry="27" fill="url(#gPlate)"/>
+
+        <path d="M70 300 V392 A130 22 0 0 0 330 392 V300 Z" fill="url(#gBot)"/>
+        <g id="hearts" fill="#fff" opacity=".75"></g>
+        <g id="pearls1"></g>
+        <path id="drip1" fill="#fff5f8" stroke="#f4c4d4" stroke-width="1.2"/>
+        <ellipse cx="190" cy="296" rx="100" ry="13" fill="#fff" opacity=".5"/>
+
+        <path d="M110 212 V300 A90 16 0 0 0 290 300 V212 Z" fill="url(#gMid)"/>
+        <g id="pearls2"></g>
+        <g id="rosettes"></g>
+        <path id="drip2" fill="#fff5f8" stroke="#f4c4d4" stroke-width="1.2"/>
+        <ellipse cx="193" cy="209" rx="70" ry="9" fill="#fff" opacity=".55"/>
+
+        <g font-family="'Playfair Display',Georgia,serif" font-weight="900" font-style="italic" font-size="78" text-anchor="middle" fill="url(#gGold)" stroke="#c47a17" stroke-width="2" paint-order="stroke">
+          <text x="174" y="226">2</text>
+          <text x="228" y="226">3</text>
+        </g>
+        <g stroke="#5b3a2a" stroke-width="2" stroke-linecap="round"><path d="M176 158 V172"/><path d="M232 158 V172"/></g>
+        <circle class="glow" cx="176" cy="146" r="32" fill="url(#gGlow)"/>
+        <circle class="glow" cx="232" cy="146" r="32" fill="url(#gGlow)"/>
+        <path class="flame" d="M176 132 C184 144 185 154 176 158 C167 154 168 144 176 132Z" fill="url(#gFlame)"/>
+        <path class="flame b" d="M232 132 C240 144 241 154 232 158 C223 154 224 144 232 132Z" fill="url(#gFlame)"/>
+        <g fill="#d9c9d0">
+          <circle class="smoke" cx="176" cy="152" r="6" style="--d:0s;--sx:-8px"/>
+          <circle class="smoke" cx="176" cy="152" r="5" style="--d:.25s;--sx:6px"/>
+          <circle class="smoke" cx="232" cy="152" r="6" style="--d:.1s;--sx:8px"/>
+          <circle class="smoke" cx="232" cy="152" r="5" style="--d:.35s;--sx:-6px"/>
+        </g>
+      </g>
+
+      <!-- RAMO -->
+      <g class="bq" id="bq">
+        <g class="paper">
+          <path d="M64 196 Q96 160 136 186 Q168 140 200 168 Q232 140 264 186 Q304 160 336 196 L216 442 L184 442Z" fill="url(#gPB)"/>
+          <path d="M84 204 Q110 178 140 198 Q170 160 200 182 Q230 160 260 198 Q290 178 316 204 L210 430 L190 430Z" fill="#ffd3e1"/>
+        </g>
+        <g class="leaf" id="leaves"></g>
+        <g id="flowers"></g>
+        <g class="paper">
+          <path d="M86 232 Q200 296 314 232 L224 440 Q200 450 176 440 Z" fill="url(#gPF)"/>
+          <path d="M86 232 Q140 262 206 276 L192 444 Q182 444 176 440 Z" fill="#fff" opacity=".35"/>
+          <path d="M86 232 Q200 296 314 232" fill="none" stroke="#fff" stroke-width="2.5" opacity=".8"/>
+          <path d="M222 300 L210 420" stroke="#e98aa9" stroke-width="1.2" opacity=".6"/>
+        </g>
+        <g class="bow">
+          <path d="M196 368 L176 420 L186 414 L192 426 L204 370Z" fill="#a8103f"/>
+          <path d="M204 368 L224 420 L214 414 L208 426 L196 370Z" fill="#c21a50"/>
+          <path d="M200 368 C168 336 136 344 146 368 C154 388 184 380 200 368Z" fill="url(#gBow)"/>
+          <path d="M200 368 C232 336 264 344 254 368 C246 388 216 380 200 368Z" fill="url(#gBow)"/>
+          <path d="M160 356 Q170 350 186 360" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="200" cy="369" rx="10" ry="9" fill="#d81b60"/>
+        </g>
+      </g>
+    </svg>
+    <div id="fx" aria-hidden="true"></div>
+  </div>
+</main>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const svg = $('svg'), stage = $('stage'), btn = $('go'), msg = $('msg'), fx = $('fx');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = { bloom: false };
+  let busy = false;
+
+  /* glaseado con gotas: superficie superior + gotas en el borde frontal */
+  const drip = (cx, top, rx, ry, n, seed) => {
+    const w = rx * 2 / n, yAt = x => top + ry * Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2));
+    let d = `M${cx - rx} ${top}`;
+    for (let i = 0; i < n; i++) {
+      const xa = cx - rx + i * w, xb = xa + w, xm = xa + w / 2;
+      const ya = yAt(xa), yb = yAt(xb), len = 7 + 17 * Math.abs(Math.sin(i * 2.3 + seed));
+      const ym = yAt(xm) + len;
+      d += ` L${xa} ${ya} C${xa} ${ya + len * .7} ${xm - w * .38} ${ym} ${xm} ${ym} C${xm + w * .38} ${ym} ${xb} ${yb + len * .7} ${xb} ${yb}`;
+    }
+    return d + ` L${cx + rx} ${top} A${rx} ${ry} 0 0 0 ${cx - rx} ${top} Z`;
+  };
+  $('drip1').setAttribute('d', drip(200, 300, 130, 22, 12, 1));
+  $('drip2').setAttribute('d', drip(200, 212, 90, 16, 9, 4));
+
+  const pearls = (cx, cy, rx, ry, n) => Array.from({ length: n + 1 }, (_, i) => {
+    const t = Math.PI * i / n, x = cx - rx * Math.cos(t), y = cy + ry * Math.sin(t);
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.6" fill="#fff6f9" stroke="#f0bccd" stroke-width=".8"/><circle cx="${(x - 1.4).toFixed(1)}" cy="${(y - 1.6).toFixed(1)}" r="1.4" fill="#fff"/>`;
+  }).join('');
+  $('pearls1').innerHTML = pearls(200, 392, 130, 22, 22);
+  $('pearls2').innerHTML = pearls(200, 300, 90, 16, 15);
+
+  $('rosettes').innerHTML = Array.from({ length: 7 }, (_, i) => {
+    const t = Math.PI * (0.12 + 0.76 * i / 6), x = 200 - 114 * Math.cos(t), y = 300 + 19 * Math.sin(t);
+    const c = i % 2 ? '--a:#fff0f4;--b:#f2b0c5' : '--a:#ff8fb3;--b:#d94c7f';
+    return `<use href="#rose" x="${x - 11}" y="${y - 11}" width="22" height="22" style="${c}"/>`;
+  }).join('');
+
+  $('hearts').innerHTML = [105, 152, 200, 248, 295].map((x, i) => {
+    const y = 342 + 14 * Math.sqrt(1 - ((x - 200) / 130) ** 2) + (i % 2 ? 14 : 0);
+    return `<use href="#heart" transform="translate(${x} ${y.toFixed(1)}) scale(1.9)"/>`;
+  }).join('');
+
+  /* ramo: 23 flores, una por cada año */
+  const ROSE = [['#ff8fb3', '#d94c7f'], ['#ffc4d5', '#ec86a7'], ['#f0527f', '#a91c4c'], ['#fff1f5', '#f0b3c6']];
+  const TUL = [['#ffb6cb', '#ee7099'], ['#ff7aa2', '#c93565']];
+  const tulips = [[156, 80, -12], [200, 60, 0], [246, 82, 12], [110, 128, -30], [292, 130, 30], [84, 198, -48]];
+  const daisies = [[204, 106], [96, 168], [308, 174], [130, 98], [272, 100], [180, 206], [268, 214], [140, 252]];
+  const roses = [[160, 130, 56], [244, 130, 56], [146, 180, 64], [204, 172, 78], [262, 182, 64], [114, 228, 54], [236, 232, 60], [178, 246, 52], [292, 236, 50]];
+  const leaves = [[108, 252, 205], [292, 252, -25], [92, 150, 218], [308, 152, -38], [150, 64, 250], [250, 66, -70], [200, 48, -90], [70, 205, 190], [330, 208, -10]];
+  const breath = [[76, 160], [324, 166], [118, 66], [284, 70], [200, 28], [62, 236], [338, 238], [226, 108]];
+
+  const u = (sym, x, y, s, r, style, d) =>
+    `<g transform="translate(${x} ${y}) rotate(${r || 0})"><use class="f" href="#${sym}" x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" style="${style || ''};--d:${d.toFixed(2)}s"/></g>`;
+
+  $('leaves').innerHTML = leaves.map(([x, y, r], i) =>
+    `<g transform="translate(${x} ${y}) rotate(${r})"><use class="f" href="#leaf" x="0" y="-12" width="60" height="24" style="--d:${(.4 + i * .05).toFixed(2)}s"/></g>`).join('');
+
+  const tw = 2 * Math.PI;
+  const bb = breath.map(([cx, cy], k) => {
+    const dots = Array.from({ length: 7 }, (_, i) => {
+      const a = i / 7 * tw + k, r = 5 + 6 * Math.abs(Math.sin(i * 1.7 + k));
+      return `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="${(2.4 + (i % 3) * .6).toFixed(1)}" fill="#fff" stroke="#f4c3d3" stroke-width=".6"/>`;
+    }).join('');
+    return `<g class="f" style="--d:${(1.9 + k * .05).toFixed(2)}s">${dots}</g>`;
+  }).join('');
+
+  $('flowers').innerHTML =
+    tulips.map(([x, y, r], i) => {
+      const c = TUL[i % 2];
+      return `<g transform="translate(${x} ${y}) rotate(${r})"><use class="f" href="#tulip" x="-24" y="-34" width="48" height="61" style="--a:${c[0]};--b:${c[1]};--d:${(.6 + i * .08).toFixed(2)}s"/></g>`;
+    }).join('') +
+    bb +
+    daisies.map(([x, y], i) => u('daisy', x, y, 34, i * 17, '', .9 + i * .06)).join('') +
+    roses.map(([x, y, s], i) => {
+      const c = ROSE[i % 4];
+      return u('rose', x, y, s, i * 40, `--a:${c[0]};--b:${c[1]}`, 1.1 + i * .09);
+    }).join('');
+
+  /* pétalos que caen al fondo */
+  const PET = ['#ff8fb3', '#ffc4d5', '#f0527f', '#fff1f5', '#ffb0c8'];
+  if (!calm) $('rain').innerHTML = Array.from({ length: 16 }, (_, i) =>
+    `<i style="--x:${(Math.random() * 100).toFixed(1)}%;--t:${(9 + Math.random() * 9).toFixed(1)}s;--d:${(-Math.random() * 16).toFixed(1)}s;--dx:${(Math.random() * 160 - 80).toFixed(0)}px;background:${PET[i % 5]}"></i>`).join('');
+
+  const burst = () => {
+    if (calm) return;
+    for (let i = 0; i < 46; i++) {
+      const p = document.createElement('i');
+      p.style.cssText = `left:50%;top:62%;background:${PET[i % 5]}`;
+      fx.append(p);
+      const a = Math.random() * tw, d = 60 + Math.random() * 170, rot = Math.random() * 720 - 360;
+      const x = Math.cos(a) * d, y = Math.sin(a) * d * .8 - 90;
+      p.animate([
+        { transform: 'translate(-50%,-50%) scale(.3)', opacity: 1 },
+        { transform: `translate(-50%,-50%) translate(${x}px,${y}px) rotate(${rot / 2}deg) scale(1.1)`, opacity: 1, offset: .45 },
+        { transform: `translate(-50%,-50%) translate(${x * 1.25}px,${y + 200}px) rotate(${rot}deg) scale(.9)`, opacity: 0 }
+      ], { duration: 1800 + Math.random() * 900, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => p.remove();
+    }
+  };
+
+  const setText = b => {
+    msg.textContent = b
+      ? 'Veintitrés flores, una por cada año tuyo. Te quiero muchísimo, mi Zabdy.'
+      : 'Cierra los ojos, pide un deseo y sopla las velas.';
+    btn.textContent = b ? 'Ver el pastel otra vez' : 'Soplar las velas';
+  };
+
+  const setBloom = (b, instant) => {
+    S.bloom = b;
+    svg.classList.toggle('blow', b);
+    svg.classList.toggle('bloom', b);
+    setText(b);
+    if (b && !instant) burst();
+  };
+
+  const toggle = () => {
+    if (busy) return;
+    if (S.bloom) { setBloom(false); return; }
+    busy = true;
+    svg.classList.add('blow');
+    msg.textContent = 'Fuuu…';
+    setTimeout(() => { setBloom(true); busy = false; }, calm ? 50 : 1000);
+  };
+
+  btn.addEventListener('click', toggle);
+  svg.addEventListener('click', toggle);
+
+  if (!calm) {
+    addEventListener('pointermove', e => {
+      const ry = (e.clientX / innerWidth - .5) * 10, rx = (.5 - e.clientY / innerHeight) * 6;
+      stage.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+      stage.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+    });
+  }
+
+  const start = d => { if (d && d.bloom) setBloom(true, true); };
+  const h = window.claude?.hot;
+  h?.snapshot?.(() => ({ bloom: S.bloom }));
+  h?.ready ? h.ready(start) : start(h?.data ?? {});
+}
+</script>
+</body>
+</html>
